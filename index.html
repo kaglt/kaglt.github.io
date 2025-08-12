@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EpicCraft - Лучший Minecraft сервер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mc-green: #55FF55;
+            --mc-dark: #2C2C2C;
+            --mc-light: #E0E0E0;
+            --mc-gold: #FFAA00;
+            --mc-blue: #5555FF;
+            --mc-red: #FF5555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: var(--mc-light);
+            background-image: url('https://i.imgur.com/JbIQ6aB.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+        
+        /* Minecraft-like font for headings */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://assets.mojang.com/fonts/minecraft.woff2') format('woff2');
+        }
+        
+        .mc-font {
+            font-family: 'Minecraft', sans-serif;
+        }
+        
+        /* Header styles */
+        header {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(42, 42, 42, 0.9));
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            color: var(--mc-green);
+            text-shadow: 2px 2px 4px #000;
+            font-weight: bold;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--mc-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--mc-green);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--mc-green);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 70%;
+        }
+        
+        /* Hero section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--mc-green);
+            text-shadow: 3px 3px 6px #000;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .server-ip {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--mc-green);
+            font-family: monospace;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite 1s;
+            position: relative;
+        }
+        
+        .server-ip:hover {
+            background: rgba(85, 255, 85, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .server-ip::after {
+            content: 'Нажмите чтобы скопировать';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .server-ip:hover::after {
+            opacity: 1;
+        }
+        
+        .cta-button {
+            background: linear-gradient(to right, var(--mc-green), #2ecc71);
+            color: #000;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(85, 255, 85, 0.4);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(85, 255, 85, 0.6);
+        }
+        
+        /* Stats section */
+        .stats {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--mc-green);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--mc-green);
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--mc-green), var(--mc-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--mc-light);
+            opacity: 0.8;
+        }
+        
+        /* Features section */
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--mc-green);
+            display: inline-block;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--mc-green);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-top: 3px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-top: 3px solid var(--mc-green);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--mc-green);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--mc-light);
+        }
+        
+        .feature-desc {
+            color: var(--mc-light);
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        /* Gallery section */
+        .gallery {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Staff section */
+        .staff {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .staff-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .staff-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--mc-green);
+            margin-bottom: 1rem;
+        }
+        
+        .staff-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--mc-light);
+        }
+        
+        .staff-role {
+            color: var(--mc-green);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .staff-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .staff-social a {
+            color: var(--mc-light);
+            transition: color 0.3s ease;
+        }
+        
+        .staff-social a:hover {
+            color: var(--mc-green);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(42, 42, 42, 0.9));
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.5rem;
+            color: var(--mc-green);
+            font-weight: bold;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-social a {
+            color: var(--mc-light);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            color: var(--mc-green);
+        }
+        
+        .footer-links h3 {
+            color: var(--mc-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--mc-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            opacity: 0.8;
+        }
+        
+        .footer-links a:hover {
+            color: var(--mc-green);
+            opacity: 1;
+        }
+        
+        .footer-newsletter input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: white;
+        }
+        
+        .footer-newsletter button {
+            background: var(--mc-green);
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-newsletter button:hover {
+            background: #4cec4c;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(85, 255, 85, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(85, 255, 85, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(85, 255, 85, 0);
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .server-ip {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://i.imgur.com/JbIQ6aB.png" alt="EpicCraft Logo">
+                <span class="logo-text mc-font">EpicCraft</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#features">Особенности</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#staff">Команда</a></li>
+                    <li><a href="#vote">Голосовать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <h1 class="mc-font">Добро пожаловать на EpicCraft!</h1>
+        <p>Присоединяйтесь к лучшему Minecraft сообществу с уникальными модами, ивентами и дружелюбной атмосферой.</p>
+        <div class="server-ip" id="serverIp">play.epiccraft.ru</div>
+        <button class="cta-button">Присоединиться сейчас</button>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number" id="onlinePlayers">127</div>
+                <div class="stat-label">Игроков онлайн</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                <div class="stat-number" id="totalPlayers">5,842</div>
+                <div class="stat-label">Всего игроков</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-server"></i></div>
+                <div class="stat-number">1.20+</div>
+                <div class="stat-label">Версия сервера</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Работа сервера</div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2 class="mc-font">Наши особенности</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-dungeon"></i></div>
+                <h3 class="feature-title">Кастомные данжи</h3>
+                <p class="feature-desc">Уникальные подземелья с редкими лутами и боссами, которых нет в обычном Minecraft.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-coins"></i></div>
+                <h3 class="feature-title">Экономика</h3>
+                <p class="feature-desc">Реальная экономика с магазинами, аукционами и работой. Зарабатывай и трать с умом!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="feature-title">PvP арены</h3>
+                <p class="feature-desc">Сражайся с другими игроками на специальных аренах с разными режимами и наградами.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-quest"></i></div>
+                <h3 class="feature-title">Квесты</h3>
+                <p class="feature-desc">Увлекательные квесты с историей и уникальными наградами. Пройди их все!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-home"></i></div>
+                <h3 class="feature-title">Приваты</h3>
+                <p class="feature-desc">Защищённые территории, где только вы решаете, кто может строить и использовать ваши вещи.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3 class="feature-title">Ивенты</h3>
+                <p class="feature-desc">Регулярные события с уникальными правилами и ценными призами для победителей.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="gallery">
+        <div class="section-title">
+            <h2 class="mc-font">Галерея сервера</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 1">
+                <div class="gallery-overlay">
+                    <p>Главный хаб</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 2">
+                <div class="gallery-overlay">
+                    <p>PvP арена</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 3">
+                <div class="gallery-overlay">
+                    <p>Кастомный данж</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 4">
+                <div class="gallery-overlay">
+                    <p>Ивент "Королевская битва"</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 5">
+                <div class="gallery-overlay">
+                    <p>Город игроков</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/JbIQ6aB.jpg" alt="Скриншот сервера 6">
+                <div class="gallery-overlay">
+                    <p>Экономический хаб</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="staff" class="staff">
+        <div class="section-title">
+            <h2 class="mc-font">Наша команда</h2>
+        </div>
+        <div class="staff-grid">
+            <div class="staff-card">
+                <img src="https://i.imgur.com/JbIQ6aB.png" alt="Основатель" class="staff-avatar">
+                <h3 class="staff-name">Notch</h3>
+                <div class="staff-role">Основатель</div>
+                <div class="staff-social">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img src="https://i.imgur.com/JbIQ6aB.png" alt="Главный админ" class="staff-avatar">
+                <h3 class="staff-name">Herobrine</h3>
+                <div class="staff-role">Главный админ</div>
+                <div class="staff-social">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img src="https://i.imgur.com/JbIQ6aB.png" alt="Модератор" class="staff-avatar">
+                <h3 class="staff-name">Steve</h3>
+                <div class="staff-role">Модератор</div>
+                <div class="staff-social">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="staff-card">
+                <img src="https://i.imgur.com/JbIQ6aB.png" alt="Разработчик" class="staff-avatar">
+                <h3 class="staff-name">Alex</h3>
+                <div class="staff-role">Разработчик</div>
+                <div class="staff-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="https://i.imgur.com/JbIQ6aB.png" alt="EpicCraft Logo">
+                    <span class="footer-logo-text mc-font">EpicCraft</span>
+                </div>
+                <p>Лучший Minecraft сервер с 2023 года. Уникальные моды, ивенты и дружелюбное сообщество.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Быстрые ссылки</h3>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#features">Особенности</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#staff">Команда</a></li>
+                    <li><a href="#vote">Голосовать</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Полезное</h3>
+                <ul>
+                    <li><a href="#">Правила</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Донат</a></li>
+                    <li><a href="#">Статус сервера</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3>Подписаться на новости</h3>
+                <input type="email" placeholder="Ваш email">
+                <button>Подписаться</button>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 EpicCraft. Все права защищены. Не аффилирован с Mojang или Microsoft.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Копирование IP сервера
+        document.getElementById('serverIp').addEventListener('click', function() {
+            const ip = this.textContent;
+            navigator.clipboard.writeText(ip).then(() => {
+                const originalText = this.textContent;
+                this.textContent = 'Скопировано!';
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 2000);
+            });
+        });
+        
+        // Обновление статистики игроков (можно заменить на реальный API запрос)
+        function updateStats() {
+            // Здесь должен быть запрос к API сервера
+            // Для примера используем случайные числа
+            const online = Math.floor(Math.random() * 50) + 100;
+            const total = Math.floor(Math.random() * 2000) + 5000;
+            
+            document.getElementById('onlinePlayers').textContent = online;
+            document.getElementById('totalPlayers').textContent = total.toLocaleString();
+            
+            // Анимация при обновлении
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(num => {
+                num.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    num.style.transform = 'scale(1)';
+                }, 300);
+            });
+        }
+        
+        // Обновляем статистику каждые 30 секунд
+        updateStats();
+        setInterval(updateStats, 30000);
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Анимация при скролле
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.feature-card, .gallery-item, .staff-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Инициализация анимаций
+        window.addEventListener('load', () => {
+            const animatedElements = document.querySelectorAll('.feature-card, .gallery-item, .staff-card');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            setTimeout(animateOnScroll, 500);
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
